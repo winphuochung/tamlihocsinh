@@ -647,6 +647,16 @@ img {
   padding: 14px 16px;
   font-size: 13px;
   font-weight: 600;
+  vertical-align: top;
+}
+
+.booking-content-cell {
+  min-width: 260px;
+  max-width: 480px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
 }
 
 .custom-table tr td:first-child {
@@ -996,6 +1006,57 @@ img {
   }
   .article-detail-body h3 {
     font-size: 16px;
+  }
+
+  /* Mobile Stacked Card Table for Admin Bookings */
+  .card-section {
+    padding: 14px;
+  }
+  .custom-table,
+  .custom-table thead,
+  .custom-table tbody,
+  .custom-table tr,
+  .custom-table td {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .custom-table thead {
+    display: none;
+  }
+  .custom-table tr {
+    background: var(--bg-card-alt);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 8px rgba(45, 42, 62, 0.06);
+  }
+  .custom-table td {
+    background: transparent;
+    padding: 6px 0;
+    border-radius: 0 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .custom-table td[data-label]::before {
+    content: attr(data-label);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .custom-table td.booking-content-cell {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    background: #FFFFFF;
+    padding: 10px 12px;
+    border-radius: 10px !important;
+    margin: 4px 0;
   }
 }
 

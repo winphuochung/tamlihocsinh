@@ -441,13 +441,13 @@ function drawBookingsTable(bookings) {
       : `<span style="background: var(--primary-lavender-light); color: var(--primary-lavender); padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 700;">🎓 ${gText}</span>`;
 
     tr.innerHTML = `
-      <td><strong style="color: var(--primary-lavender);">${b.secret_code}</strong></td>
-      <td>${b.topic || 'Tư vấn tâm lý'}</td>
-      <td>${gradeBadge}</td>
-      <td>${b.date || b.preferred_date || ''}<br><small style="color: var(--text-muted);">${b.time || b.preferred_time || ''}</small></td>
-      <td style="max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${b.content || ''}">${b.content || ''}</td>
-      <td><span class="badge-status ${badgeClass}">${statusText}</span></td>
-      <td>
+      <td data-label="Mã Bí Mật"><strong style="color: var(--primary-lavender);">${b.secret_code}</strong></td>
+      <td data-label="Chủ Đề">${b.topic || 'Tư vấn tâm lý'}</td>
+      <td data-label="Khối Lớp">${gradeBadge}</td>
+      <td data-label="Ngày/Giờ Hẹn">${b.date || b.preferred_date || ''}<br><small style="color: var(--text-muted);">${b.time || b.preferred_time || ''}</small></td>
+      <td data-label="Nội Dung Tâm Sự" class="booking-content-cell">${b.content || ''}</td>
+      <td data-label="Trạng Thái"><span class="badge-status ${badgeClass}">${statusText}</span></td>
+      <td data-label="Hành Động Giáo Viên">
         <button class="btn-clay-secondary" onclick="openReplyModal('${b.secret_code}')">💬 Phản Hồi</button>
       </td>
     `;
@@ -596,9 +596,17 @@ function openReplyModal(secretCode) {
   activeReplyCode = secretCode;
   document.getElementById('reply-secret-code').innerText = secretCode;
 
-  const localData = localStorage.getItem('thcs_phuochung_bookings');
-  const bookings = localData ? JSON.parse(localData) : [];
-  const match = bookings.find(b => b.secret_code === secretCode);
+  let match = cachedBookingsMap.get(secretCode);
+  if (!match) {
+    const localData = localStorage.getItem('thcs_phuochung_bookings');
+    const bookings = localData ? JSON.parse(localData) : [];
+    match = bookings.find(b => b.secret_code === secretCode);
+  }
+
+  const studentContentEl = document.getElementById('reply-student-content');
+  if (studentContentEl) {
+    studentContentEl.textContent = match ? (match.content || '(Không có nội dung)') : '(Không tìm thấy nội dung)';
+  }
 
   document.getElementById('reply-text').value = match ? (match.reply || match.teacher_reply || '') : '';
   document.getElementById('reply-modal').style.display = 'flex';
