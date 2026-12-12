@@ -36,7 +36,7 @@ const DEFAULT_TEACHER_ADMIN_SEED = [
     grade: "Khối 6",
     date: "2026-08-27",
     time: "9h00",
-    content: "Em thấy các bạn hẹn gặp nhau để dán...",
+    content: "Em thấy các bạn hẹn gặp nhau để dán xé đồ của bạn khác.",
     status: "APPROVED",
     reply: "",
     created_at: "2026-08-27"
